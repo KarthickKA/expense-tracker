@@ -2,14 +2,13 @@ package com.karthick.expense_tracker.model;
 
 import jakarta.persistence.*;
 
-import javax.naming.Name;
 import java.time.LocalDate;
 @Entity
 @Table(name="expenses")
 public class Expense {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private String id;
 
     private String title;
     private double amount;
@@ -26,10 +25,10 @@ public class Expense {
         this.date = date;
     }
 
-    public Long getId(){
+    public String getId(){
         return id;
     }
-    public void setId(Long id){
+    public void setId(String id){
         this.id = id;
     }
     public String getTitle(){

@@ -16,7 +16,7 @@ public class ExpenseController {
     private ExpenseService expenseService;
 
     @GetMapping
-    public List<Expense> getAllExpense(){
+    public List<Expense> getAllExpenses(){
         return expenseService.getAllExpenses();
     }
 
@@ -31,13 +31,13 @@ public class ExpenseController {
     }
 
     @PutMapping("/{id}")
-    public Expense updateExpense(@PathVariable Long id,@RequestBody Expense expense){
+    public Expense updateExpense(@PathVariable String id,@RequestBody Expense expense){
         expense.setId(id);
         return expenseService.saveExpense(expense);
     }
 
     @DeleteMapping("/{id}")
-    public String  deleteExpense(@PathVariable String id){
+    public String deleteExpense(@PathVariable String id){
         expenseService.deleteExpense(id);
         return "Expense Deleted Successfully";
     }
